@@ -1,0 +1,222 @@
+/* -------------------------------------------------------------------
+ * VARIÁVEIS DE CORES HSL CUSTOMIZADAS PARA TEMA ESCURO (Dark Mode)
+ * ------------------------------------------------------------------- */
+:root {
+    /* Base Colors for Dark Mode */
+    --bg-dark: 140 30% 8%;              /* HSL Fundo principal da página (Muito escuro) */
+    --card-bg: 140 25% 12%;             /* HSL Fundo dos Cards (Um pouco mais claro) */
+    --card-dark: 140 20% 18%;           /* HSL Fundo do App Container (Verde Musgo Escuro) */
+
+    /* Foreground / Text Colors */
+    --fg-light: 120 25% 95%;            /* HSL Cor principal do texto (Branco/Claro) */
+    --fg-secondary: 120 10% 65%;        /* HSL Cor do texto secundário (Cinza suave) */
+
+    /* Accent Colors (HSL valores sem 'hsl()' para uso direto em hsla() ou color: hsl()) */
+    --climate-value-green-hsl: 142 70% 60%;     /* Verde Suave para o valor de destaque */
+    --climate-strong-green-hsl: 142 76% 46%;    /* Verde forte para o indicador do campo (Plantio) */
+    --climate-red-hsl: 0 84% 60%;               /* Vermelho forte para o indicador do campo (Colheita) */
+    --climate-grey-hsl: 210 10% 40%;            /* Cinza para Entressafra (novo) */
+
+    /* Custom shadows (uso de rgba simples para sombra geral) */
+    --shadow-soft: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* -------------------------------------------------------------------
+ * ESTILOS GERAIS PARA O TEMA ESCURO (Dark Mode)
+ * ------------------------------------------------------------------- */
+body {
+    /* Usa a variável HSL com a função hsl() */
+    background-color: hsl(var(--bg-dark)) !important;
+    color: hsl(var(--fg-light)) !important;
+    font-family: 'Inter', sans-serif;
+}
+
+.main-app-container {
+    /* Fundo do container principal da app */
+    background-color: hsl(var(--card-dark));
+    min-height: 100vh;
+}
+
+.diagnostico-pre {
+    background-color: hsl(var(--bg-dark));
+    padding: 10px;
+    border-radius: 0.5rem;
+    overflow-x: auto; /* Melhor que 'scroll' para rolagem horizontal */
+    color: hsl(var(--fg-light));
+}
+
+/* -------------------------------------------------------------------
+ * ESTILOS PARA HEADER FIXO E DINÂMICO
+ * ------------------------------------------------------------------- */
+#main-header {
+    transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+/* 1. ESTADO INICIAL (TOPO DA PÁGINA) */
+#main-header.transparent {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    color: hsl(var(--fg-light));
+}
+
+/* 2. ESTADO DE ROLAGEM */
+#main-header.scrolled {
+    background-color: hsl(var(--card-bg)) !important;
+    box-shadow: var(--shadow-soft) !important;
+}
+
+/* Ícone do Navbar (fundo do broto) */
+.bg-climate-green {
+    background-color: hsl(var(--climate-strong-green-hsl)) !important;
+}
+
+/* ----------------------------------------------------------------------
+ * STYLES FOR THE DARK CARDS (Condições Atuais)
+ * ---------------------------------------------------------------------- */
+.climate-card {
+    background-color: hsl(var(--card-bg)) !important;
+    border-radius: 1rem !important;
+    box-shadow: var(--shadow-soft);
+    border: none !important;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.climate-card:hover {
+    transform: translateY(-4px); /* Efeito de elevação suave */
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* Cor do Título (Ex: Temperatura do Ar) */
+.climate-card .card-title {
+    color: hsl(var(--fg-light)) !important;
+}
+
+/* Cor do VALOR GRANDE (Ex: 28.5) */
+.climate-value-text {
+    color: hsl(var(--climate-value-green-hsl)) !important;
+    font-weight: 600;
+}
+
+/* Cor da DESCRIÇÃO e Título Pequeno */
+.climate-card .card-text,
+.climate-card .text-sm {
+    color: hsl(var(--fg-secondary)) !important;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+}
+
+/* Cor de fundo do ícone do card (Verde Claro semi-transparente) */
+.bg-climate-icon-bg {
+    /* Usando hsla() com a variável HSL sem 'hsl()' para adicionar transparência */
+    background-color: hsla(var(--climate-strong-green-hsl), 0.15);
+    border-radius: 0.75rem;
+}
+
+/* Cor do Ícone do Card (Verde Forte) */
+.climate-card .dash-iconify {
+    color: hsl(var(--climate-strong-green-hsl)) !important;
+}
+
+/* Badge de seta de tendência pequeno no Card */
+.action-badge-small {
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* ----------------------------------------------------------------------
+ * STYLES FOR THE INDICATORS (Hero Section)
+ * ---------------------------------------------------------------------- */
+.indicator-circle-green {
+    /* Cor de fundo primária (verde) para plantio */
+    background-color: hsl(var(--climate-strong-green-hsl)) !important;
+    /* Usando hsla para sombra de brilho, consistente com a cor forte */
+    box-shadow: 0 0 20px hsla(var(--climate-strong-green-hsl), 0.5);
+}
+.indicator-circle-red {
+    /* Cor de fundo (vermelho) para colheita */
+    background-color: hsl(var(--climate-red-hsl)) !important;
+    box-shadow: 0 0 20px hsla(var(--climate-red-hsl), 0.5);
+}
+.indicator-circle-grey {
+    /* Estilo para Entressafra */
+    background-color: hsl(var(--climate-grey-hsl)) !important;
+    box-shadow: 0 0 20px hsla(var(--climate-grey-hsl), 0.5);
+}
+
+/* Estilo para o badge de ação (Círculo Branco - Descomentado e Corrigido) */
+.action-badge {
+    background-color: white !important;
+    border: 2px solid hsl(var(--card-dark)); /* Borda escura para destaque no campo */
+    border-radius: 50%;
+}
+
+/* Estilo para o Ícone de Ação (Seta) dentro do badge */
+.action-badge .dash-iconify {
+    color: hsl(var(--bg-dark)) !important; /* Ícone escuro no badge branco */
+}
+
+
+/* -------------------------------------------------------------------
+ * FORECAST CARD (Previsão 72h)
+ * ------------------------------------------------------------------- */
+.forecast-card {
+    background-color: hsl(var(--card-bg)) !important;
+    border-radius: 0.75rem !important;
+    box-shadow: var(--shadow-soft);
+    color: hsl(var(--fg-light)); /* Garante texto claro */
+}
+
+.forecast-card .card-body {
+    padding: 1.5rem !important;
+}
+
+.forecast-bar-container {
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+}
+
+.forecast-day-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    height: 100%;
+    min-height: 160px;
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+}
+
+.forecast-day-column:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 10px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+}
+
+/* Cores de fundo dos dias - ajustadas para serem escuras e harmoniosas */
+.forecast-today {
+    background-color: hsl(45 50% 25%); /* Amarelo Escuro Suave */
+}
+.forecast-tomorrow {
+    background-color: hsl(200 15% 25%); /* Azul Escuro Suave */
+}
+.forecast-day-3 {
+    background-color: hsl(120 10% 20%); /* Verde-cinza Escuro Suave */
+}
+
+/* Garante que o texto e ícones sejam brancos/claros para contraste */
+.forecast-day-column .dash-iconify,
+.forecast-day-column .text-white {
+    color: hsl(var(--fg-light)) !important;
+}
+
+.forecast-day-column .text-muted {
+    color: hsl(var(--fg-secondary)) !important;
+}
+
+.extra-small {
+    font-size: 0.65rem;
+}
